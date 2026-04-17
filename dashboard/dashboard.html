@@ -708,13 +708,13 @@
   </a>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="dashboard.html" class="active">Dashboard</a>
-    <a href="../report/report.html">Reports</a>
+    <a href="dashboard.html" class="active" data-auth style="display:none">Dashboard</a>
+    <a href="../report/report.html" data-auth style="display:none">Reports</a>
     <a href="../pricing/pricing.html">Pricing</a>
   </div>
   <div class="nav-right">
     <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">☾ Dark</button>
-    <a href="../login/login.html" class="nav-links nav-cta" style="text-decoration:none">Sign In</a>
+    <a href="../login/login.html" class="nav-links nav-cta" id="nav-auth-btn" style="text-decoration:none">Sign In</a>
   </div>
 </nav>
 
@@ -1327,5 +1327,7 @@
     panel.classList.toggle('open', open);
   }
 </script>
+<script src="../js/auth.js"></script>
+<script>MiqAuth.initNav({ requireAuth: true, loginPath: '../login/login.html', homePath: '../index.html' });</script>
 </body>
 </html>

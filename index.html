@@ -355,11 +355,11 @@
   <div class="nav-logo">Mzansi<span class="sub">IQ</span> <span class="badge-miq">MIQ</span></div>
   <div class="nav-links">
     <a href="index.html" class="active">Home</a>
-    <a href="dashboard/dashboard.html">Dashboard</a>
-    <a href="report/report.html">Reports</a>
+    <a href="dashboard/dashboard.html" data-auth style="display:none">Dashboard</a>
+    <a href="report/report.html" data-auth style="display:none">Reports</a>
     <a href="pricing/pricing.html">Pricing</a>
     <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="false">Dark Mode</button>
-    <a href="login/login.html" class="nav-cta">Sign In</a>
+    <a href="login/login.html" class="nav-cta" id="nav-auth-btn">Sign In</a>
   </div>
 </nav>
 
@@ -613,7 +613,9 @@
   </div>
 </div>
 
+<script src="js/auth.js"></script>
 <script src="js/theme.js"></script>
+<script>MiqAuth.initNav({ homePath: 'index.html', loginPath: 'login/login.html' });</script>
 <script>
 function toggleChat(open) {
   const p = document.getElementById('chatPanel');

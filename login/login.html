@@ -18,11 +18,8 @@
       </div>
       <div class="nav-links">
         <a href="../index.html">Home</a>
-        <a href="../dashboard/dashboard.html">Dashboard</a>
-        <a href="../report/report.html">Reports</a>
         <a href="../pricing/pricing.html">Pricing</a>
         <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="false">Dark Mode</button>
-        <a href="../login/login.html" class="nav-cta active">Sign In</a>
       </div>
     </nav>
 
@@ -72,6 +69,7 @@
               <label class="form-label">Work Email</label>
               <input
                 class="form-input"
+                id="signin-email"
                 type="email"
                 placeholder="you@firm.com"
                 value="alex.morgan@kpecapital.com"
@@ -88,7 +86,7 @@
             </div>
             <button
               class="btn-primary btn-full"
-              onclick="location.href = '../dashboard/dashboard.html'"
+              onclick="doSignIn()"
             >
               Sign In →
             </button>
@@ -143,7 +141,7 @@
             </div>
             <button
               class="btn-primary btn-full"
-              onclick="location.href = '../dashboard/dashboard.html'"
+              onclick="doSignUp()"
             >
               Create Account →
             </button>
@@ -187,7 +185,30 @@
       </div>
     </div>
 
+    <script src="../js/auth.js"></script>
     <script src="../js/theme.js"></script>
     <script src="js/main.js"></script>
+    <script>
+      // Redirect already-signed-in users to dashboard
+      if (MiqAuth.isLoggedIn()) {
+        window.location.replace('../dashboard/dashboard.html');
+      }
+
+      function doSignIn() {
+        var emailEl = document.getElementById('signin-email');
+        var email = emailEl ? emailEl.value.trim() : 'user@mzansiiq.com';
+        if (!email) { alert('Please enter your email address.'); return; }
+        MiqAuth.login(email);
+        window.location.href = '../dashboard/dashboard.html';
+      }
+
+      function doSignUp() {
+        var emailEl = document.querySelector('#signup-form .form-input[type="email"]');
+        var email = emailEl ? emailEl.value.trim() : 'user@mzansiiq.com';
+        if (!email) { alert('Please enter your email address.'); return; }
+        MiqAuth.login(email);
+        window.location.href = '../dashboard/dashboard.html';
+      }
+    </script>
   </body>
 </html>
