@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MzansiIQ — Report: Naspers Ltd</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav id="main-nav">
+      <div class="nav-logo" onclick="location.href = '../index.html'">
+        Mzansi<span>IQ</span> <span class="gold">MIQ</span>
+      </div>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../dashboard/dashboard.html">Dashboard</a>
+        <a href="../report/report.html" class="active">Reports</a>
+        <a href="../pricing/pricing.html">Pricing</a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="false">Dark Mode</button>
+        <a href="../login/login.html" class="nav-cta">Sign In</a>
+      </div>
+    </nav>
+
+    <div id="page-report">
+      <div class="report-layout">
+        <aside class="report-nav">
+          <div class="report-nav-title">
+            Naspers Ltd
+            <span>MIQ Report · March 2026</span>
+          </div>
+          <button
+            class="report-nav-item active"
+            type="button"
+            onclick="scrollToSection('sec-overview', this)"
+          >
+            📋 Overview
+          </button>
+          <button
+            class="report-nav-item"
+            type="button"
+            onclick="scrollToSection('sec-financials', this)"
+          >
+            📊 Financial Report
+          </button>
+          <button class="report-nav-item" type="button" onclick="scrollToSection('sec-market', this)">
+            🗺 Market Analysis
+          </button>
+          <button
+            class="report-nav-item"
+            type="button"
+            onclick="scrollToSection('sec-workforce', this)"
+          >
+            👥 Workforce & Ops
+          </button>
+          <button class="report-nav-item" type="button" onclick="scrollToSection('sec-risk', this)">
+            ⚠️ Risk Management
+          </button>
+          <button class="report-nav-item" type="button" onclick="scrollToSection('sec-invest', this)">
+            💰 Investment Calculator
+          </button>
+          <button
+            class="report-nav-item"
+            type="button"
+            onclick="scrollToSection('sec-recommend', this)"
+          >
+            ✅ Assessment
+          </button>
+          <button class="report-nav-item" type="button" onclick="scrollToSection('sec-chat', this)">
+            💬 AI Analyst
+          </button>
+          <div class="report-nav-actions">
+            <button
+              class="btn-outline"
+              onclick="exportReport('pdf')"
+            >
+              ⬇ Export PDF
+            </button>
+            <button
+              class="btn-outline"
+              style="width: 100%"
+              onclick="exportReport('word')"
+            >
+              📝 Export Word
+            </button>
+          </div>
+        </aside>
+
+        <div class="report-content" id="report-scroll">
+          <div class="report-header" id="sec-overview">
+            <div class="report-kicker">Company Intelligence Report</div>
+            <div class="report-company-header">
+              <div class="report-company-meta">
+                <div class="report-company-logo-big">NPN</div>
+                <div>
+                  <div class="report-company-name">Naspers Ltd</div>
+                  <div class="report-company-sector">
+                    Consumer Internet · Media & Technology · JSE · Cape Town,
+                    South Africa
+                  </div>
+                  <div class="report-badges">
+                    <span class="tag-pill tag-green">Priority Review</span>
+                    <span class="tag-pill tag-gold">84 / 100</span>
+                    <span
+                      class="tag-pill"
+                      style="
+                        background: rgba(126, 200, 227, 0.1);
+                        color: #7ec8e3;
+                        border: 1px solid rgba(126, 200, 227, 0.2);
+                      "
+                      >Founded 1915</span
+                    >
+                    <span
+                      class="tag-pill"
+                      style="
+                        background: rgba(126, 200, 227, 0.1);
+                        color: #7ec8e3;
+                        border: 1px solid rgba(126, 200, 227, 0.2);
+                      "
+                      >~R72B Revenue</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="report-actions">
+                <button class="btn-outline">Share</button>
+                <button class="btn-primary" onclick="exportReport('pdf')">
+                  Export PDF
+                </button>
+              </div>
+            </div>
+            <div class="report-score-bar">
+              <div class="score-cell">
+                <div class="score-cell-label">Overall Score</div>
+                <div class="score-cell-val score-good">84</div>
+              </div>
+              <div class="score-cell">
+                <div class="score-cell-label">Financial Health</div>
+                <div class="score-cell-val score-good">88</div>
+              </div>
+              <div class="score-cell">
+                <div class="score-cell-label">Market Position</div>
+                <div class="score-cell-val score-good">82</div>
+              </div>
+              <div class="score-cell">
+                <div class="score-cell-label">Risk Profile</div>
+                <div class="score-cell-val score-warn">67</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-spotlight">
+            <div class="spotlight-panel spotlight-panel-primary">
+              <div class="spotlight-label">At a Glance</div>
+              <h2>Platform earnings, market reach, and disciplined capital allocation keep Naspers in the top tier of tracked companies.</h2>
+              <p>
+                This view packages the most decision-useful signals into one brief: quality of earnings, competitive position, and key execution risks that still require committee attention.
+              </p>
+            </div>
+            <div class="spotlight-grid">
+              <div class="spotlight-card">
+                <span>Core thesis</span>
+                <strong>Digital marketplace exposure with durable cash generation</strong>
+              </div>
+              <div class="spotlight-card">
+                <span>Immediate focus</span>
+                <strong>Contract review, churn pressure, and platform concentration</strong>
+              </div>
+              <div class="spotlight-card">
+                <span>Committee view</span>
+                <strong>High-priority coverage with moderate execution risk</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-section-title">
+              <span class="section-num">00</span> Executive Summary
+            </div>
+            <div class="prose">
+              <p>
+                Naspers Ltd is a leading South African-listed technology and
+                consumer internet group with material exposure to e-commerce,
+                classifieds, food delivery, and fintech across emerging markets.
+                The group reports approximately
+                <strong>R72B annual revenue</strong> with resilient operating
+                cash generation and strong regional diversification.
+              </p>
+              <p>
+                MIQ analysis indicates Naspers as a
+                <strong>high-priority diligence target</strong> at the current
+                valuation range of R540B–R610B on look-through basis. The
+                company presents a compelling combination of defensible market
+                position, strong unit economics, and a technically
+                differentiated product that commands above-market gross margins
+                of <strong>78%</strong>.
+              </p>
+              <p>
+                Key risks centre on customer concentration (top 3 clients = 31%
+                of revenue), emerging competitive pressure from hyperscalers
+                (AWS, GCP), and elevated churn in the SMB segment. These are
+                manageable with appropriate deal structuring, including earnout
+                provisions tied to SMB retention metrics.
+              </p>
+            </div>
+          </div>
+
+          <div class="report-section" id="sec-financials">
+            <div class="report-section-title">
+              <span class="section-num">01</span> Financial Report
+            </div>
+            <div class="prose">
+              <p>
+                Revenue has compounded at <strong>67% CAGR</strong> over three
+                years, driven primarily by expansion within existing enterprise
+                accounts. Operating losses are narrowing as the company
+                approaches Rule of 40 compliance, with a current score of
+                <strong>44</strong>.
+              </p>
+            </div>
+            <div
+              class="chart-container"
+              style="height: 260px; margin-top: 24px"
+            >
+              <canvas id="revenueChart"></canvas>
+            </div>
+            <table class="financials-table" style="margin-top: 28px">
+              <thead>
+                <tr>
+                  <th>Metric (ZAR B)</th>
+                  <th>FY 2021</th>
+                  <th>FY 2022</th>
+                  <th>FY 2023</th>
+                  <th>FY 2024E</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Total Revenue</td>
+                  <td>72.4</td>
+                  <td>138.6</td>
+                  <td>241.3</td>
+                  <td>340.2</td>
+                </tr>
+                <tr>
+                  <td>Gross Profit</td>
+                  <td>52.8</td>
+                  <td>103.4</td>
+                  <td>186.2</td>
+                  <td>265.4</td>
+                </tr>
+                <tr>
+                  <td>Gross Margin %</td>
+                  <td>72.9%</td>
+                  <td>74.6%</td>
+                  <td>77.2%</td>
+                  <td>78.0%</td>
+                </tr>
+                <tr>
+                  <td>Operating Expenses</td>
+                  <td>94.3</td>
+                  <td>162.1</td>
+                  <td>230.8</td>
+                  <td>291.6</td>
+                </tr>
+                <tr>
+                  <td>EBITDA</td>
+                  <td>(41.5)</td>
+                  <td>(58.7)</td>
+                  <td>(44.6)</td>
+                  <td>(26.2)</td>
+                </tr>
+                <tr>
+                  <td>ARR Growth YoY</td>
+                  <td>—</td>
+                  <td>91.4%</td>
+                  <td>74.1%</td>
+                  <td>41.0%</td>
+                </tr>
+                <tr>
+                  <td>NRR</td>
+                  <td>108%</td>
+                  <td>114%</td>
+                  <td>117%</td>
+                  <td>112%</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="chart-row" style="margin-top: 32px">
+              <div class="chart-card">
+                <div class="chart-card-title">Quarterly Revenue (FY 2024)</div>
+                <canvas id="quarterChart" style="height: 180px"></canvas>
+              </div>
+              <div class="chart-card">
+                <div class="chart-card-title">Opex Breakdown FY 2024</div>
+                <canvas id="opexChart" style="height: 180px"></canvas>
+              </div>
+            </div>
+
+            <div class="ratios-grid">
+              <div class="ratio-card">
+                <div class="ratio-name">P/ARR Multiple</div>
+                <div class="ratio-value" style="color: var(--gold)">7.2x</div>
+                <div class="ratio-bench">Sector median: 6.8x</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">LTV / CAC</div>
+                <div class="ratio-value" style="color: var(--green-light)">
+                  5.8x
+                </div>
+                <div class="ratio-bench">Benchmark: >3x (strong)</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">CAC Payback</div>
+                <div class="ratio-value" style="color: var(--green-light)">
+                  14 mo
+                </div>
+                <div class="ratio-bench">Sector avg: 18 months</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Gross Margin</div>
+                <div class="ratio-value" style="color: var(--green-light)">
+                  78%
+                </div>
+                <div class="ratio-bench">Top quartile (>75%)</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Rule of 40</div>
+                <div class="ratio-value" style="color: var(--gold)">44</div>
+                <div class="ratio-bench">Compliant (≥40)</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Churn Rate</div>
+                <div class="ratio-value" style="color: var(--gold)">3.1%</div>
+                <div class="ratio-bench">Enterprise avg: 2.4%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section" id="sec-market">
+            <div class="report-section-title">
+              <span class="section-num">02</span> Market Analysis
+            </div>
+            <div class="prose">
+              <p>
+                The cloud infrastructure management market is projected to reach
+                <strong>R2.5T by 2028</strong>, growing at a CAGR of 22.4%.
+                Naspers operates across digital commerce and internet platforms,
+                with meaningful exposure to faster-growth segments in emerging
+                markets, dynamics.
+              </p>
+              <p>
+                Naspers holds an estimated
+                <strong>1.9% market share</strong> globally, positioning it as a
+                credible #3 player behind Hashicorp (acquired by IBM) and
+                Pulumi. Its differentiation lies in AI-assisted cost
+                optimisation features launched in Q3 2023, which have driven a
+                23% increase in expansion revenue.
+              </p>
+            </div>
+            <div class="chart-row" style="margin-top: 24px">
+              <div class="chart-card">
+                <div class="chart-card-title">
+                  Market Share — Cloud Orchestration
+                </div>
+                <canvas id="marketShareChart" style="height: 200px"></canvas>
+              </div>
+              <div class="chart-card">
+                <div class="chart-card-title">TAM Growth Projection (R B)</div>
+                <canvas id="tamChart" style="height: 200px"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section" id="sec-workforce">
+            <div class="report-section-title">
+              <span class="section-num">03</span> Workforce & Operations
+            </div>
+            <div class="prose">
+              <p>
+                Naspers employs approximately
+                <strong>24,000 people</strong> across 6 offices, with
+                engineering representing 48% of headcount. Revenue per employee
+                stands at R3.0M — above the peer median of R2.6M. Glassdoor
+                scores are strong at 4.2/5, and LinkedIn data indicates
+                <strong>net hiring activity</strong> up 18% YoY.
+              </p>
+            </div>
+            <div class="ratios-grid" style="margin-top: 24px">
+              <div class="ratio-card">
+                <div class="ratio-name">Total Headcount</div>
+                <div class="ratio-value">1,840</div>
+                <div class="ratio-bench">+18% YoY</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Rev / Employee</div>
+                <div class="ratio-value" style="color: var(--green-light)">
+                  R3.0M
+                </div>
+                <div class="ratio-bench">Median: R2.6M</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Eng. % of Staff</div>
+                <div class="ratio-value">48%</div>
+                <div class="ratio-bench">Sector avg: 42%</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Glassdoor Score</div>
+                <div class="ratio-value" style="color: var(--green-light)">
+                  4.2
+                </div>
+                <div class="ratio-bench">Industry avg: 3.8</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Attrition Rate</div>
+                <div class="ratio-value" style="color: var(--gold)">14%</div>
+                <div class="ratio-bench">Tech avg: 13%</div>
+              </div>
+              <div class="ratio-card">
+                <div class="ratio-name">Offices</div>
+                <div class="ratio-value">6</div>
+                <div class="ratio-bench">
+                  SF, NYC, Austin, London, Berlin, Singapore
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section" id="sec-risk">
+            <div class="report-section-title">
+              <span class="section-num">04</span> Risk Management
+            </div>
+            <div class="prose">
+              <p>
+                MIQ has identified <strong>12 risk factors</strong> across
+                regulatory, competitive, financial, and operational dimensions.
+                Three are flagged as requiring deal-structure attention.
+              </p>
+            </div>
+            <div class="risk-list">
+              <div class="risk-item">
+                <span class="risk-level risk-high">HIGH</span>
+                <div class="risk-content">
+                  <h5>Customer Concentration</h5>
+                  <p>
+                    Top 3 customers represent 31% of ARR. Loss of any single
+                    enterprise anchor would materially impact revenue. Recommend
+                    earnout provisions and retention warranties in deal
+                    structure.
+                  </p>
+                </div>
+              </div>
+              <div class="risk-item">
+                <span class="risk-level risk-high">HIGH</span>
+                <div class="risk-content">
+                  <h5>Hyperscaler Competition (AWS, GCP)</h5>
+                  <p>
+                    AWS launched a competing orchestration product in Q4 2024.
+                    While Naspers maintains a strategic edge, pricing pressure
+                    from bundled hyperscaler offerings is an existential
+                    medium-term risk.
+                  </p>
+                </div>
+              </div>
+              <div class="risk-item">
+                <span class="risk-level risk-med">MEDIUM</span>
+                <div class="risk-content">
+                  <h5>SMB Segment Churn</h5>
+                  <p>
+                    Churn in the sub-R1M revenue segment is 8.2% (vs 1.1%
+                    enterprise). SMB represents 18% of ARR but disproportionate
+                    customer count. Recommend migration path to enterprise tier
+                    or segment exit.
+                  </p>
+                </div>
+              </div>
+              <div class="risk-item">
+                <span class="risk-level risk-med">MEDIUM</span>
+                <div class="risk-content">
+                  <h5>Key Person Dependency</h5>
+                  <p>
+                    CTO and co-founder holds critical architecture knowledge. No
+                    succession plan documented. MIQ recommends retention package
+                    as deal condition with 36-month vesting.
+                  </p>
+                </div>
+              </div>
+              <div class="risk-item">
+                <span class="risk-level risk-low">LOW</span>
+                <div class="risk-content">
+                  <h5>Regulatory / Data Privacy</h5>
+                  <p>
+                    SOC 2 Type II certified. GDPR and CCPA compliant. Two minor
+                    EU data residency incidents in 2023, both resolved. No
+                    ongoing litigation identified.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section" id="sec-invest">
+            <div class="report-section-title">
+              <span class="section-num">05</span> Investment Calculator
+            </div>
+            <div class="prose">
+              <p>
+                Model your potential return based on acquisition price, hold
+                period, and growth assumptions. Figures are illustrative and not
+                financial advice.
+              </p>
+            </div>
+            <div class="invest-form">
+              <div class="form-group">
+                <label class="form-label">Investment Amount (ZAR)</label>
+                <select
+                  class="form-select"
+                  id="inv-amount"
+                  onchange="calcInvestment()"
+                >
+                  <option>R8B</option>
+                  <option selected>R16B</option>
+                  <option>R30B</option>
+                  <option>R40B (full acquisition)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hold Period</label>
+                <select
+                  class="form-select"
+                  id="inv-hold"
+                  onchange="calcInvestment()"
+                >
+                  <option>3 years</option>
+                  <option selected>5 years</option>
+                  <option>7 years</option>
+                  <option>10 years</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Growth Scenario</label>
+                <select
+                  class="form-select"
+                  id="inv-scenario"
+                  onchange="calcInvestment()"
+                >
+                  <option>Bear (20% CAGR)</option>
+                  <option selected>Base (35% CAGR)</option>
+                  <option>Bull (50% CAGR)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Exit Multiple</label>
+                <select
+                  class="form-select"
+                  id="inv-exit"
+                  onchange="calcInvestment()"
+                >
+                  <option>5x ARR</option>
+                  <option selected>7x ARR</option>
+                  <option>10x ARR</option>
+                </select>
+              </div>
+            </div>
+            <div class="invest-result">
+              <div
+                style="
+                  font-family: &quot;DM Mono&quot;, monospace;
+                  font-size: 0.7rem;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  color: var(--slate-light);
+                  margin-bottom: 4px;
+                "
+              >
+                Projected Outcome
+              </div>
+              <div class="invest-result-grid">
+                <div class="invest-result-item">
+                  <h5>Entry Valuation</h5>
+                  <div class="big-num" id="out-entry">R16.0B</div>
+                </div>
+                <div class="invest-result-item">
+                  <h5>Exit Valuation</h5>
+                  <div class="big-num" id="out-exit">R63.0B</div>
+                </div>
+                <div class="invest-result-item">
+                  <h5>Est. MOIC</h5>
+                  <div
+                    class="big-num"
+                    id="out-moic"
+                    style="color: var(--green-light)"
+                  >
+                    5.4x
+                  </div>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-top: 16px;
+                  font-size: 0.75rem;
+                  color: var(--slate-mid);
+                  font-family: &quot;DM Mono&quot;, monospace;
+                "
+              >
+                ⚠ Illustrative only. Not financial advice. Consult your
+                investment committee before proceeding.
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section" id="sec-recommend">
+            <div class="report-section-title">
+              <span class="section-num">06</span> MIQ Assessment
+            </div>
+            <div class="recommend-card">
+              <div class="recommend-header">
+                <div>
+                  <div
+                    style="
+                      font-family: &quot;DM Mono&quot;, monospace;
+                      font-size: 0.68rem;
+                      letter-spacing: 0.1em;
+                      text-transform: uppercase;
+                      color: var(--slate-light);
+                      margin-bottom: 8px;
+                    "
+                  >
+                    MIQ Positioning
+                  </div>
+                  <div class="recommend-verdict verdict-buy">
+                    Priority Review — Advance to committee diligence
+                  </div>
+                </div>
+                <div
+                  style="
+                    font-family: &quot;Playfair Display&quot;, serif;
+                    font-size: 3.5rem;
+                    font-weight: 900;
+                    color: var(--green-light);
+                  "
+                >
+                  84<span
+                    style="
+                      font-size: 1rem;
+                      color: var(--slate-light);
+                      font-family: &quot;DM Sans&quot;, sans-serif;
+                    "
+                    >/100</span
+                  >
+                </div>
+              </div>
+              <div class="prose">
+                <p>
+                  Naspers presents as a
+                  <strong>high-conviction diligence target</strong> within the
+                  R540B–R590B valuation range. The combination of strong NRR
+                  (112%), expanding gross margins, and a technically
+                  differentiated product creates a defensible platform for
+                  further growth.
+                </p>
+                <p>
+                  MIQ recommends progressing to formal committee review,
+                  subject to: (1) completion of technical due diligence on the
+                  AI cost-optimisation stack, (2) legal review of the top 3
+                  customer contracts, and (3) CTO retention package
+                  confirmation.
+                </p>
+                <p>
+                  <strong>Suggested deal structure:</strong> R560B upfront +
+                  R40B earnout tied to revenue targets of R90B by Q4 2026 and
+                  SMB churn below 6%.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section" id="sec-chat">
+            <div class="report-section-title">
+              <span class="section-num">07</span> AI Analyst
+            </div>
+            <div class="prose">
+              <p>
+                Ask anything about Naspers. The MIQ Analyst has full access to
+                all report data, filings, and market context.
+              </p>
+            </div>
+            <div class="chatbot-container" style="margin-top: 24px">
+              <div class="chat-messages" id="chat-messages">
+                <div class="chat-msg ai">
+                  <div class="chat-sender">MIQ Analyst</div>
+                  <div class="chat-bubble">
+                    Hello, Alex. I've completed a full analysis of Naspers Ltd.
+                    I have access to their financial filings, competitive
+                    landscape data, workforce metrics, and risk flags. What
+                    would you like to know?
+                  </div>
+                </div>
+                <div class="chat-msg user">
+                  <div class="chat-sender">You</div>
+                  <div class="chat-bubble">What's driving their high NRR?</div>
+                </div>
+                <div class="chat-msg ai">
+                  <div class="chat-sender">MIQ Analyst</div>
+                  <div class="chat-bubble">
+                    Naspers achieves strong retention through diversified
+                    digital assets, disciplined capital allocation, and
+                    platform-level operating leverage. AI-led optimisation
+                    across e-commerce and classifieds continues to improve
+                    customer experience and monetisation quality.
+                  </div>
+                </div>
+              </div>
+              <div class="chat-input-bar">
+                <input
+                  class="chat-input"
+                  id="chat-input"
+                  placeholder="Ask about financials, risks, competitors…"
+                  onkeypress="handleChatKey(event)"
+                />
+                <button class="chat-send" onclick="sendChat()">Send →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="chat-widget-toggle"
+      onclick="toggleChatWidget()"
+      aria-label="Open AI chat"
+    >
+      💬
+    </button>
+    <div class="chat-widget-panel" id="chat-widget-panel">
+      <div class="chat-widget-header">
+        <div>
+          <div class="chat-widget-title">MIQ AI Analyst</div>
+          <div class="chat-widget-sub">
+            Ask about any company, risk, or market signal.
+          </div>
+        </div>
+        <button class="chat-widget-close" onclick="toggleChatWidget(false)">
+          ✕
+        </button>
+      </div>
+      <div class="chat-widget-body" id="widget-chat-messages"></div>
+      <div class="chat-widget-input">
+        <input
+          class="chat-input"
+          id="widget-chat-input"
+          placeholder="Try: Analyse Naspers, MTN, or Shoprite"
+          onkeypress="handleChatKey(event)"
+        />
+        <button class="chat-send" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

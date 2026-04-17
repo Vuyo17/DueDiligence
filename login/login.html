@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MzansiIQ — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav id="main-nav">
+      <div class="nav-logo" onclick="location.href = '../index.html'">
+        Mzansi<span>IQ</span> <span class="gold">MIQ</span>
+      </div>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../dashboard/dashboard.html">Dashboard</a>
+        <a href="../report/report.html">Reports</a>
+        <a href="../pricing/pricing.html">Pricing</a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="false">Dark Mode</button>
+        <a href="../login/login.html" class="nav-cta active">Sign In</a>
+      </div>
+    </nav>
+
+    <div id="page-login">
+      <div class="login-left">
+        <div class="login-left-title">
+          Research at the<br />
+          <em>speed of capital.</em>
+        </div>
+        <p class="login-left-sub">
+          Access institutional-grade due diligence on any company in the world.
+          Faster than a bulge bracket. Smarter than a spreadsheet.
+        </p>
+        <div class="login-features">
+          <div class="login-feat">Full financial model in under 4 hours</div>
+          <div class="login-feat">
+            200+ data sources aggregated automatically
+          </div>
+          <div class="login-feat">AI analyst available 24/7 for follow-ups</div>
+          <div class="login-feat">Board-ready PDF export included</div>
+          <div class="login-feat">SOC 2 Type II certified infrastructure</div>
+        </div>
+      </div>
+      <div class="login-right">
+        <div style="max-width: 420px">
+          <div class="login-tabs">
+            <div
+              class="login-tab active"
+              onclick="switchLoginTab(this, 'signin-form')"
+            >
+              Sign In
+            </div>
+            <div
+              class="login-tab"
+              onclick="switchLoginTab(this, 'signup-form')"
+            >
+              Create Account
+            </div>
+          </div>
+
+          <div id="signin-form">
+            <div class="login-form-title">Welcome back</div>
+            <p class="login-form-sub">
+              Enter your credentials to access the platform.
+            </p>
+            <div class="form-group">
+              <label class="form-label">Work Email</label>
+              <input
+                class="form-input"
+                type="email"
+                placeholder="you@firm.com"
+                value="alex.morgan@kpecapital.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                class="form-input"
+                type="password"
+                placeholder="••••••••"
+                value="••••••••••"
+              />
+            </div>
+            <button
+              class="btn-primary btn-full"
+              onclick="location.href = '../dashboard/dashboard.html'"
+            >
+              Sign In →
+            </button>
+            <div class="login-divider">or continue with SSO</div>
+            <button class="btn-secondary btn-full">
+              Sign In with Google Workspace
+            </button>
+            <p class="login-alt">Forgot password? <a href="#">Reset here</a></p>
+          </div>
+
+          <div id="signup-form" style="display: none">
+            <div class="login-form-title">Get started</div>
+            <p class="login-form-sub">
+              14-day free trial. No credit card required.
+            </p>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input class="form-input" type="text" placeholder="Alex" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input class="form-input" type="text" placeholder="Morgan" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Work Email</label>
+              <input
+                class="form-input"
+                type="email"
+                placeholder="you@firm.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Firm Type</label>
+              <select class="form-select">
+                <option>Private Equity</option>
+                <option>Venture Capital</option>
+                <option>Investment Bank</option>
+                <option>Corporate M&A</option>
+                <option>Family Office</option>
+                <option>Hedge Fund</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                class="form-input"
+                type="password"
+                placeholder="Min. 12 characters"
+              />
+            </div>
+            <button
+              class="btn-primary btn-full"
+              onclick="location.href = '../dashboard/dashboard.html'"
+            >
+              Create Account →
+            </button>
+            <p class="login-alt">
+              Already have an account?
+              <a onclick="switchLoginTabByName('signin-form')">Sign in</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="chat-widget-toggle"
+      onclick="toggleChatWidget()"
+      aria-label="Open AI chat"
+    >
+      💬
+    </button>
+    <div class="chat-widget-panel" id="chat-widget-panel">
+      <div class="chat-widget-header">
+        <div>
+          <div class="chat-widget-title">MIQ AI Analyst</div>
+          <div class="chat-widget-sub">
+            Ask about any company, risk, or market signal.
+          </div>
+        </div>
+        <button class="chat-widget-close" onclick="toggleChatWidget(false)">
+          ✕
+        </button>
+      </div>
+      <div class="chat-widget-body" id="widget-chat-messages"></div>
+      <div class="chat-widget-input">
+        <input
+          class="chat-input"
+          id="widget-chat-input"
+          placeholder="Try: Analyse Naspers, MTN, or Shoprite"
+          onkeypress="handleChatKey(event)"
+        />
+        <button class="chat-send" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+
+    <script src="../js/theme.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

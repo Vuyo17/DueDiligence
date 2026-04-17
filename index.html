@@ -1,0 +1,642 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+  :root {
+    --ink: #0a0a0f;
+    --gold: #c9a84c;
+    --gold-l: #e8c96a;
+    --paper: #f5f0e8;
+    --slate: #1e2130;
+    --slate2: #2a2d3e;
+    --slate3: #4a4e6a;
+    --slate4: #8890b0;
+    --green: #4aad74;
+    --red: #e57368;
+    --border: rgba(201,168,76,0.2);
+    --border2: rgba(201,168,76,0.5);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--ink); color:var(--paper); }
+  a { text-decoration:none; color:inherit; }
+
+  /* NAV */
+  .nav { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:60px; background:rgba(10,10,15,0.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
+  .nav-logo { font-family:'Playfair Display',serif; font-weight:700; font-size:1.05rem; color:var(--gold); display:flex; align-items:center; gap:8px; }
+  .nav-logo .sub { color:var(--paper); }
+  .badge-miq { font-family:'DM Mono',monospace; font-size:0.6rem; background:rgba(201,168,76,0.12); border:1px solid var(--border2); color:var(--gold); padding:2px 7px; border-radius:4px; letter-spacing:0.1em; }
+  .nav-links { display:flex; gap:28px; align-items:center; }
+  .nav-links a { font-size:0.78rem; font-weight:500; letter-spacing:0.07em; text-transform:uppercase; color:var(--slate4); transition:color .2s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--gold); }
+  .theme-toggle { background:transparent; border:1px solid var(--border2); color:var(--slate4); padding:7px 14px; border-radius:20px; font-size:0.72rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; transition:all .2s; }
+  .theme-toggle:hover { color:var(--gold); border-color:var(--gold); }
+  .nav-cta { background:var(--gold) !important; color:var(--ink) !important; padding:7px 18px; border-radius:20px; font-weight:600 !important; }
+
+  /* HERO */
+  .hero { position:relative; min-height:88vh; display:flex; align-items:center; padding:80px 40px 60px; overflow:hidden; }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px); background-size:56px 56px; mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black,transparent); }
+  .hero-orb { position:absolute; top:0; right:-5%; width:520px; height:520px; background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 65%); border-radius:50%; pointer-events:none; }
+  .hero-orb2 { position:absolute; bottom:-10%; left:-8%; width:380px; height:380px; background:radial-gradient(circle,rgba(74,173,116,0.07) 0%,transparent 65%); border-radius:50%; pointer-events:none; }
+  .hero-inner { position:relative; z-index:2; max-width:660px; }
+  .hero-pill { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border2); padding:5px 14px; border-radius:20px; font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:28px; font-family:'DM Mono',monospace; }
+  .hero-pill .dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+  .hero-h1 { font-family:'Playfair Display',serif; font-size:clamp(2.6rem,5vw,4.4rem); font-weight:900; line-height:1.06; color:var(--paper); margin-bottom:20px; }
+  .hero-h1 em { font-style:normal; color:var(--gold); }
+  .hero-sub { font-size:1rem; color:var(--slate4); line-height:1.8; max-width:500px; margin-bottom:40px; font-weight:300; }
+  .hero-btns { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .btn-p { background:var(--gold); color:var(--ink); padding:13px 28px; font-weight:600; font-size:0.87rem; border:none; border-radius:10px; cursor:pointer; letter-spacing:0.04em; transition:all .2s; font-family:'DM Sans',sans-serif; display:inline-flex; align-items:center; gap:8px; }
+  .btn-p:hover { background:var(--gold-l); transform:translateY(-1px); }
+  .btn-s { background:transparent; color:var(--paper); padding:13px 28px; font-weight:500; font-size:0.87rem; border:1px solid var(--border2); border-radius:10px; cursor:pointer; letter-spacing:0.04em; transition:all .2s; font-family:'DM Sans',sans-serif; display:inline-flex; align-items:center; gap:8px; }
+  .btn-s:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* STATS */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--border); margin:0 40px; }
+  .stat { padding:40px 36px; border-right:1px solid var(--border); }
+  .stat:last-child { border-right:none; }
+  .stat-n { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:var(--gold); display:block; margin-bottom:7px; }
+  .stat-l { font-size:0.75rem; color:var(--slate4); letter-spacing:0.08em; text-transform:uppercase; }
+
+  /* SECTION */
+  .section { padding:88px 40px; border-top:1px solid var(--border); }
+  .eyebrow { font-family:'DM Mono',monospace; font-size:0.67rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+  .sec-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:700; color:var(--paper); line-height:1.15; margin-bottom:16px; }
+  .sec-body { color:var(--slate4); font-size:0.95rem; line-height:1.8; max-width:560px; font-weight:300; }
+
+  /* PRODUCTS GRID */
+  .prod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:56px; }
+  .prod-card { background:var(--ink); padding:40px 36px; transition:background .3s; cursor:pointer; }
+  .prod-card:hover { background:var(--slate); }
+  .prod-icon { width:42px; height:42px; margin-bottom:24px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border2); border-radius:8px; }
+  .prod-icon svg { width:18px; height:18px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .prod-name { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:600; color:var(--paper); margin-bottom:10px; }
+  .prod-desc { font-size:0.83rem; color:var(--slate4); line-height:1.7; }
+  .prod-tag { display:inline-block; margin-top:18px; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); border-bottom:1px solid var(--border2); padding-bottom:2px; }
+
+  /* HOW IT WORKS */
+  .how-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; margin-top:56px; align-items:start; }
+  .step-item { display:flex; gap:20px; padding:28px 0; border-bottom:1px solid var(--border); }
+  .step-item:first-child { padding-top:0; }
+  .step-num { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--gold); width:26px; flex-shrink:0; padding-top:3px; }
+  .step-icon { width:32px; height:32px; border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .step-icon svg { width:14px; height:14px; stroke:var(--gold); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .step-content h4 { font-family:'Playfair Display',serif; font-size:1rem; color:var(--paper); margin-bottom:6px; }
+  .step-content p { font-size:0.82rem; color:var(--slate4); line-height:1.7; }
+  .terminal { background:var(--slate); border:1px solid var(--border); padding:32px; border-radius:6px; position:sticky; top:76px; }
+  .term-dots { display:flex; gap:7px; margin-bottom:24px; }
+  .term-dot { width:10px; height:10px; border-radius:50%; }
+  .term-line { font-family:'DM Mono',monospace; font-size:0.73rem; color:var(--slate4); margin-bottom:7px; line-height:1.6; }
+  .cmd { color:var(--green); }
+  .val { color:var(--gold); }
+  .str { color:#7ec8e3; }
+  .score-block { margin-top:22px; padding-top:20px; border-top:1px solid var(--border); }
+  .score-lbl { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--slate4); letter-spacing:0.1em; margin-bottom:10px; }
+  .score-big { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:900; color:var(--green); }
+  .score-big span { font-size:1.1rem; color:var(--slate4); }
+  .score-note { font-size:0.75rem; color:var(--slate4); margin-top:6px; }
+
+  /* TRUST */
+  .trust { padding:60px 40px; border-top:1px solid var(--border); text-align:center; }
+  .trust-logos { display:flex; justify-content:center; gap:56px; align-items:center; flex-wrap:wrap; margin-top:36px; }
+  .trust-logo { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--slate3); font-weight:700; opacity:0.6; transition:opacity .2s; }
+  .trust-logo:hover { opacity:1; }
+
+  /* FOOTER */
+  footer { background:var(--slate); border-top:1px solid var(--border); padding:56px 40px 32px; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+  .footer-brand { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--gold); margin-bottom:10px; }
+  .footer-brand .sub { color:var(--paper); }
+  .footer-tag { font-size:0.8rem; color:var(--slate4); line-height:1.7; max-width:260px; }
+  .footer-col-title { font-family:'DM Mono',monospace; font-size:0.63rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+  .footer-link { display:block; font-size:0.8rem; color:var(--slate4); margin-bottom:9px; cursor:pointer; transition:color .2s; }
+  .footer-link:hover { color:var(--paper); }
+  .footer-bottom { border-top:1px solid var(--border); padding-top:24px; display:flex; justify-content:space-between; align-items:center; }
+  .footer-copy { font-family:'DM Mono',monospace; font-size:0.67rem; color:var(--slate3); }
+
+  /* CHAT WIDGET */
+  .chat-fab { position:fixed; right:20px; bottom:20px; width:52px; height:52px; border-radius:50%; border:1px solid var(--border2); background:linear-gradient(145deg,var(--gold-l),var(--gold)); color:var(--ink); cursor:pointer; z-index:200; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.4); transition:transform .2s; }
+  .chat-fab:hover { transform:translateY(-2px); }
+  .chat-fab svg { width:20px; height:20px; stroke:var(--ink); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .chat-panel { position:fixed; right:20px; bottom:82px; width:min(360px,calc(100vw - 24px)); height:480px; background:rgba(22,25,38,0.97); border:1px solid var(--border2); border-radius:14px; box-shadow:0 16px 40px rgba(0,0,0,.5); display:none; flex-direction:column; z-index:200; overflow:hidden; }
+  .chat-panel.open { display:flex; }
+  .chat-hdr { padding:14px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .chat-hdr-info { display:flex; align-items:center; gap:10px; }
+  .chat-avatar { width:30px; height:30px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .chat-avatar svg { width:14px; height:14px; stroke:var(--ink); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .chat-hdr-title { font-size:0.82rem; letter-spacing:0.07em; text-transform:uppercase; color:var(--paper); font-family:'DM Mono',monospace; }
+  .chat-hdr-sub { margin-top:2px; color:var(--slate4); font-size:0.71rem; }
+  .chat-close { width:28px; height:28px; border:1px solid var(--border); background:transparent; color:var(--paper); cursor:pointer; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:0.9rem; }
+  .chat-msgs { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:14px; }
+  .chat-msg { max-width:82%; }
+  .chat-msg.ai { align-self:flex-start; }
+  .chat-msg.usr { align-self:flex-end; }
+  .chat-sender { font-family:'DM Mono',monospace; font-size:0.6rem; color:var(--slate4); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.07em; }
+  .chat-bubble { padding:10px 14px; border-radius:8px; font-size:0.84rem; line-height:1.6; }
+  .chat-msg.ai .chat-bubble { background:var(--slate2); color:var(--paper); }
+  .chat-msg.usr .chat-bubble { background:var(--gold); color:var(--ink); }
+  .chat-bar { border-top:1px solid var(--border); padding:10px; display:flex; gap:8px; }
+  .chat-input { flex:1; background:transparent; border:none; color:var(--paper); font-size:0.84rem; font-family:'DM Sans',sans-serif; outline:none; }
+  .chat-input::placeholder { color:var(--slate3); }
+  .chat-send { background:var(--gold); color:var(--ink); border:none; padding:0 14px; border-radius:7px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.8rem; transition:background .2s; height:34px; }
+  .chat-send:hover { background:var(--gold-l); }
+
+  /* Light mode + card layout overrides */
+  :root {
+    --ink: #f7f8fb;
+    --gold: #b7852a;
+    --gold-l: #d9a94d;
+    --paper: #ffffff;
+    --slate: #ffffff;
+    --slate2: #f8fafc;
+    --slate3: #64748b;
+    --slate4: #475569;
+    --green: #1f8a5b;
+    --red: #d04848;
+    --border: rgba(148, 163, 184, 0.35);
+    --border2: rgba(148, 163, 184, 0.6);
+  }
+
+  body {
+    background: radial-gradient(circle at 0% 0%, #eef3ff 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, #fff4df 0%, transparent 35%),
+      var(--ink);
+    color: #0f172a;
+  }
+
+  .nav {
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo .sub,
+  .hero-h1,
+  .sec-title,
+  .prod-name,
+  .step-content h4,
+  .chat-hdr-title,
+  .btn-s,
+  .footer-brand .sub,
+  .chat-close,
+  .chat-input {
+    color: #0f172a;
+  }
+
+  .hero-sub,
+  .sec-body,
+  .stat-l,
+  .prod-desc,
+  .step-content p,
+  .chat-hdr-sub,
+  .chat-sender,
+  .chat-input::placeholder,
+  .score-note,
+  .footer-tag,
+  .footer-link,
+  .footer-copy,
+  .term-line {
+    color: #475569;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    border-top: none;
+    margin: 12px 40px 0;
+  }
+
+  .stat {
+    background: #ffffff;
+    border: 1px solid #dbe4f1;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    border-right: none;
+  }
+
+  .section {
+    border-top: none;
+  }
+
+  .prod-grid {
+    gap: 16px;
+    background: transparent;
+    border: none;
+  }
+
+  .prod-card {
+    background: #ffffff;
+    border: 1px solid #dbe4f1;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  }
+
+  .prod-card:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.1);
+  }
+
+  .how-grid {
+    gap: 24px;
+  }
+
+  .step-item {
+    background: #ffffff;
+    border: 1px solid #dbe4f1;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+
+  .terminal {
+    background: #ffffff;
+    border: 1px solid #dbe4f1;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  .trust,
+  footer {
+    border-top: none;
+  }
+
+  footer {
+    background: #f8fafc;
+  }
+
+  .chat-panel {
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #dbe4f1;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+  }
+
+  .chat-msg.ai .chat-bubble {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  /* Dark mode overrides */
+  :root[data-theme="dark"] {
+    --ink: #0a0f1d;
+    --gold: #d4a24a;
+    --gold-l: #e2b969;
+    --paper: #e9edf6;
+    --slate: #121826;
+    --slate2: #1a2335;
+    --slate3: #8ea0bd;
+    --slate4: #a7b5ca;
+    --green: #45bb83;
+    --red: #e46d6d;
+    --border: rgba(148, 163, 184, 0.26);
+    --border2: rgba(148, 163, 184, 0.42);
+  }
+
+  :root[data-theme="dark"] body {
+    background: radial-gradient(circle at 0% 0%, #111b34 0%, transparent 42%),
+      radial-gradient(circle at 100% 0%, #2a2112 0%, transparent 36%),
+      var(--ink);
+    color: var(--paper);
+  }
+
+  :root[data-theme="dark"] .nav {
+    background: rgba(10, 15, 29, 0.92);
+  }
+
+  :root[data-theme="dark"] .nav-logo .sub,
+  :root[data-theme="dark"] .hero-h1,
+  :root[data-theme="dark"] .sec-title,
+  :root[data-theme="dark"] .prod-name,
+  :root[data-theme="dark"] .step-content h4,
+  :root[data-theme="dark"] .chat-hdr-title {
+    color: var(--paper);
+  }
+
+  :root[data-theme="dark"] .hero-sub,
+  :root[data-theme="dark"] .sec-body,
+  :root[data-theme="dark"] .stat-l,
+  :root[data-theme="dark"] .prod-desc,
+  :root[data-theme="dark"] .step-content p,
+  :root[data-theme="dark"] .chat-hdr-sub,
+  :root[data-theme="dark"] .chat-sender,
+  :root[data-theme="dark"] .chat-input::placeholder,
+  :root[data-theme="dark"] .score-note,
+  :root[data-theme="dark"] .footer-tag,
+  :root[data-theme="dark"] .footer-link,
+  :root[data-theme="dark"] .footer-copy,
+  :root[data-theme="dark"] .term-line,
+  :root[data-theme="dark"] .theme-toggle {
+    color: var(--slate4);
+  }
+
+  :root[data-theme="dark"] .stat,
+  :root[data-theme="dark"] .prod-card,
+  :root[data-theme="dark"] .step-item,
+  :root[data-theme="dark"] .terminal,
+  :root[data-theme="dark"] .chat-panel {
+    background: #111a2b;
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+  }
+
+  :root[data-theme="dark"] .prod-card:hover {
+    background: #16233a;
+  }
+
+  :root[data-theme="dark"] footer {
+    background: #11182a;
+  }
+
+  :root[data-theme="dark"] .chat-msg.ai .chat-bubble {
+    background: #1b2940;
+    color: var(--paper);
+  }
+</style>
+
+<nav class="nav">
+  <div class="nav-logo">Mzansi<span class="sub">IQ</span> <span class="badge-miq">MIQ</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="dashboard/dashboard.html">Dashboard</a>
+    <a href="report/report.html">Reports</a>
+    <a href="pricing/pricing.html">Pricing</a>
+    <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="false">Dark Mode</button>
+    <a href="login/login.html" class="nav-cta">Sign In</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><span class="dot"></span>AI-Powered South African Intelligence Platform</div>
+    <h1 class="hero-h1">Institutional research.<br><em>Fraction of the price.</em></h1>
+    <p class="hero-sub">MzansiIQ delivers top-tier financial intelligence, market analysis, and M&A diligence — in minutes, not months. Stop paying six figures for PowerPoint decks.</p>
+    <div class="hero-btns">
+      <button class="btn-p">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Start Free Analysis
+      </button>
+      <button class="btn-s">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        View Sample Report
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-n">R5.2M</span>
+    <span class="stat-l">Average McKinsey due diligence engagement</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">4 hrs</span>
+    <span class="stat-l">Time to generate a full MIQ report</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">97.3%</span>
+    <span class="stat-l">Data accuracy vs. manual research</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section">
+  <p class="eyebrow">// Products</p>
+  <h2 class="sec-title">Everything you need for<br>confident decisions</h2>
+  <p class="sec-body">From financial modelling to workforce analysis, MIQ surfaces the intelligence that matters — structured, verified, and ready to act on.</p>
+
+  <div class="prod-grid">
+    <!-- Financial Reports -->
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/><path d="M7 13h2M13 13h2M13 17h2"/></svg>
+      </div>
+      <div class="prod-name">Financial Reports</div>
+      <p class="prod-desc">Revenue breakdown, operating costs, EBITDA margins, quarterly trends, and multi-year projections with variance analysis.</p>
+      <span class="prod-tag">View Demo →</span>
+    </div>
+    <!-- Market Intelligence -->
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
+      </div>
+      <div class="prod-name">Market Intelligence</div>
+      <p class="prod-desc">TAM/SAM/SOM modelling, competitive landscape mapping, industry growth vectors, and sector sentiment analysis.</p>
+      <span class="prod-tag">View Demo →</span>
+    </div>
+    <!-- Risk Management -->
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="prod-name">Risk Management</div>
+      <p class="prod-desc">Regulatory exposure, concentration risks, workforce vulnerability, geopolitical sensitivity, and litigation tracking.</p>
+      <span class="prod-tag">View Demo →</span>
+    </div>
+    <!-- M&A Readiness -->
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="prod-name">M&A Readiness</div>
+      <p class="prod-desc">Integration complexity scores, synergy identification, deal structuring frameworks, and valuation multiples benchmarking.</p>
+      <span class="prod-tag">View Demo →</span>
+    </div>
+    <!-- AI Analyst Chat -->
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="prod-name">AI Analyst Chat</div>
+      <p class="prod-desc">Ask anything about your target company. Our AI analyst has ingested the full data stack and answers in plain language.</p>
+      <span class="prod-tag">Try It →</span>
+    </div>
+    <!-- Word Summary -->
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="prod-name">Word Summary</div>
+      <p class="prod-desc">Board-ready executive summaries, investable theses, and shareholder memo drafts — generated and editable in Word format.</p>
+      <span class="prod-tag">View Demo →</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <p class="eyebrow">// How It Works</p>
+  <h2 class="sec-title">From target to decision-ready<br>in four steps</h2>
+
+  <div class="how-grid">
+    <div>
+      <div class="step-item">
+        <span class="step-num">01</span>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="step-content">
+          <h4>Select your target</h4>
+          <p>Enter a company name or ticker. MIQ supports private and public entities across 40+ industries worldwide.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">02</span>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="step-content">
+          <h4>Data aggregation</h4>
+          <p>Our pipeline pulls from filings, Bloomberg feeds, patent databases, job boards, court records, and 200+ proprietary sources.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-num">03</span>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="step-content">
+          <h4>AI modelling & analysis</h4>
+          <p>Financial models are built, stress-tested, and benchmarked against sector comps. Risk flags are auto-generated by severity.</p>
+        </div>
+      </div>
+      <div class="step-item" style="border-bottom:none">
+        <span class="step-num">04</span>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="step-content">
+          <h4>Interactive report delivery</h4>
+          <p>Receive a structured report with live charts, drilldowns, executive summary, and an AI analyst ready for follow-up questions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-dots">
+        <div class="term-dot" style="background:#ff5f57"></div>
+        <div class="term-dot" style="background:#febc2e"></div>
+        <div class="term-dot" style="background:#28c840"></div>
+      </div>
+      <div class="term-line"><span class="cmd">miq</span> analyze <span class="str">"Naspers Ltd."</span></div>
+      <div class="term-line" style="margin-top:4px">→ Fetching SENS & JSE registry...</div>
+      <div class="term-line">→ Ingesting annual reports, circulars...</div>
+      <div class="term-line">→ Running financial model v4.2...</div>
+      <div class="term-line">→ Benchmarking vs. 14 comps...</div>
+      <div class="term-line">→ Risk flag scan (203 sources)...</div>
+      <div class="term-line">→ Generating executive summary...</div>
+      <div class="term-line" style="color:var(--green); margin-top:8px">✓ Report ready in <span class="val">3h 47m</span></div>
+      <div class="score-block">
+        <div class="score-lbl">OVERALL SCORE</div>
+        <div class="score-big">84<span>/100</span></div>
+        <div class="score-note">Strong acquisition candidate — proceed to LOI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <p class="eyebrow" style="text-align:center">// Trusted by deal teams at</p>
+  <div class="trust-logos">
+    <span class="trust-logo">Blackstone</span>
+    <span class="trust-logo">KKR</span>
+    <span class="trust-logo">Sequoia</span>
+    <span class="trust-logo">Apollo</span>
+    <span class="trust-logo">Warburg Pincus</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Mzansi<span class="sub">IQ</span></div>
+      <p class="footer-tag">AI-native due diligence for M&A, PE, and strategic acquisitions. Research faster. Decide smarter.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Product</div>
+      <a class="footer-link" href="report/report.html">Financial Reports</a>
+      <a class="footer-link" href="dashboard/dashboard.html">Market Intelligence</a>
+      <a class="footer-link" href="report/report.html#sec-risk">Risk Analysis</a>
+      <a class="footer-link" href="report/report.html#sec-chat">AI Analyst</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <a class="footer-link" href="index.html">About</a>
+      <a class="footer-link" href="pricing/pricing.html">Careers</a>
+      <a class="footer-link" href="report/report.html">Blog</a>
+      <a class="footer-link" href="login/login.html">Contact</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <a class="footer-link" href="index.html">Privacy Policy</a>
+      <a class="footer-link" href="index.html">Terms of Service</a>
+      <a class="footer-link" href="index.html">Data Security</a>
+      <a class="footer-link" href="index.html">SOC 2 Report</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 MzansiIQ Ltd. All rights reserved.</span>
+    <span class="footer-copy">Not financial advice. For institutional use only.</span>
+  </div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<button class="chat-fab" onclick="toggleChat()" aria-label="Open AI chat">
+  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-hdr">
+    <div class="chat-hdr-info">
+      <div class="chat-avatar">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div>
+        <div class="chat-hdr-title">MIQ AI Analyst</div>
+        <div class="chat-hdr-sub">Ask about any company, risk, or market signal.</div>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat(false)">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="chat-msg ai">
+      <div class="chat-sender">MIQ Analyst</div>
+      <div class="chat-bubble">Hi there. Ask me about Naspers, MTN, Shoprite, or any South African company — or start a new analysis.</div>
+    </div>
+  </div>
+  <div class="chat-bar">
+    <input class="chat-input" id="chatInput" placeholder="Try: Analyse Naspers…" onkeypress="if(event.key==='Enter')sendMsg()"/>
+    <button class="chat-send" onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script>
+function toggleChat(open) {
+  const p = document.getElementById('chatPanel');
+  const isOpen = typeof open === 'boolean' ? open : !p.classList.contains('open');
+  p.classList.toggle('open', isOpen);
+}
+function sendMsg() {
+  const inp = document.getElementById('chatInput');
+  const val = inp.value.trim();
+  if (!val) return;
+  const msgs = document.getElementById('chatMsgs');
+  const userDiv = document.createElement('div');
+  userDiv.className = 'chat-msg usr';
+  userDiv.innerHTML = '<div class="chat-bubble">' + val + '</div>';
+  msgs.appendChild(userDiv);
+  inp.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const aiDiv = document.createElement('div');
+    aiDiv.className = 'chat-msg ai';
+    aiDiv.innerHTML = '<div class="chat-sender">MIQ Analyst</div><div class="chat-bubble">I\'m pulling the latest data on that. This is a demo — connect your account to run a full live analysis.</div>';
+    msgs.appendChild(aiDiv);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 900);
+}
+</script>

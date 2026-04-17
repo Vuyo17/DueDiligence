@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MzansiIQ — Pricing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav id="main-nav">
+      <div class="nav-logo" onclick="location.href = '../index.html'">
+        Mzansi<span>IQ</span> <span class="gold">MIQ</span>
+      </div>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../dashboard/dashboard.html">Dashboard</a>
+        <a href="../report/report.html">Reports</a>
+        <a href="../pricing/pricing.html" class="active">Pricing</a>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-pressed="false">Dark Mode</button>
+        <a href="../login/login.html" class="nav-cta">Sign In</a>
+      </div>
+    </nav>
+
+    <div id="page-pricing">
+      <div class="pricing-hero">
+        <p class="section-eyebrow" style="text-align: center">// Pricing</p>
+        <h1 class="section-title" style="text-align: center; max-width: 100%">
+          Intelligence without the consulting bill
+        </h1>
+        <p class="section-body" style="margin: 0 auto; text-align: center">
+          Institutional due diligence used to cost R4.6M and 12 weeks. Now it
+          costs a fraction and takes hours.
+        </p>
+      </div>
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-price">R22,500 <span>/ month</span></div>
+          <p class="pricing-desc">
+            For small deal teams running occasional due diligence. Perfect for
+            family offices and angel syndicates.
+          </p>
+          <div class="pricing-features">
+            <div class="pricing-feat">5 full reports / month</div>
+            <div class="pricing-feat">Financial reports + summary</div>
+            <div class="pricing-feat">Market analysis (limited)</div>
+            <div class="pricing-feat">PDF / Word export</div>
+            <div class="pricing-feat disabled">AI Analyst chat</div>
+            <div class="pricing-feat disabled">Risk management module</div>
+            <div class="pricing-feat disabled">Team sharing</div>
+          </div>
+          <button
+            class="btn-secondary btn-full"
+            onclick="location.href = '../login/login.html'"
+          >
+            Get Started
+          </button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-tier">
+            Pro
+            <span
+              class="tag-pill tag-gold"
+              style="margin-left: 8px; font-size: 0.6rem"
+              >Popular</span
+            >
+          </div>
+          <div class="pricing-price">R89,000 <span>/ month</span></div>
+          <p class="pricing-desc">
+            For active deal teams at PE firms, venture funds, and corporate M&A
+            departments. Unlimited reports, full module suite.
+          </p>
+          <div class="pricing-features">
+            <div class="pricing-feat">Unlimited reports</div>
+            <div class="pricing-feat">Full financial modelling</div>
+            <div class="pricing-feat">Full market intelligence</div>
+            <div class="pricing-feat">Risk management + flags</div>
+            <div class="pricing-feat">AI Analyst (unlimited)</div>
+            <div class="pricing-feat">Team sharing (10 seats)</div>
+            <div class="pricing-feat">API access</div>
+          </div>
+          <button
+            class="btn-primary btn-full"
+            onclick="location.href = '../login/login.html'"
+          >
+            Start Pro Trial
+          </button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-price">Custom</div>
+          <p class="pricing-desc">
+            For large institutions, bulge bracket advisory teams, and sovereign
+            wealth funds requiring bespoke integration and SLAs.
+          </p>
+          <div class="pricing-features">
+            <div class="pricing-feat">Everything in Pro</div>
+            <div class="pricing-feat">Unlimited seats</div>
+            <div class="pricing-feat">Custom data integrations</div>
+            <div class="pricing-feat">Dedicated AI instance</div>
+            <div class="pricing-feat">White-label reports</div>
+            <div class="pricing-feat">SLA + dedicated CSM</div>
+            <div class="pricing-feat">On-premise deployment option</div>
+          </div>
+          <button
+            class="btn-secondary btn-full"
+            onclick="location.href = '../login/login.html'"
+          >
+            Contact Sales
+          </button>
+        </div>
+      </div>
+      <div
+        style="
+          text-align: center;
+          padding: 0 48px 80px;
+          color: var(--slate-light);
+          font-size: 0.83rem;
+        "
+      >
+        All plans include 14-day free trial · SOC 2 Type II certified · No
+        credit card required
+      </div>
+      <footer>
+        <div class="footer-bottom" style="border-top: none; padding-top: 0">
+          <span class="footer-copy">© 2026 MzansiIQ Ltd.</span>
+          <span class="footer-copy"
+            >Not financial advice. For institutional use only.</span
+          >
+        </div>
+      </footer>
+    </div>
+
+    <button
+      class="chat-widget-toggle"
+      onclick="toggleChatWidget()"
+      aria-label="Open AI chat"
+    >
+      💬
+    </button>
+    <div class="chat-widget-panel" id="chat-widget-panel">
+      <div class="chat-widget-header">
+        <div>
+          <div class="chat-widget-title">MIQ AI Analyst</div>
+          <div class="chat-widget-sub">
+            Ask about any company, risk, or market signal.
+          </div>
+        </div>
+        <button class="chat-widget-close" onclick="toggleChatWidget(false)">
+          ✕
+        </button>
+      </div>
+      <div class="chat-widget-body" id="widget-chat-messages"></div>
+      <div class="chat-widget-input">
+        <input
+          class="chat-input"
+          id="widget-chat-input"
+          placeholder="Try: Analyse Naspers, MTN, or Shoprite"
+          onkeypress="handleChatKey(event)"
+        />
+        <button class="chat-send" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+
+    <script src="../js/theme.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
