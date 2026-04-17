@@ -1,155 +1,180 @@
-# MzansiIQ — Due Diligence Platform
+# MzansiIQ
 
-> Institutional-grade financial intelligence for South African markets. AI-powered due diligence in hours, not months.
+## About MzansiIQ
 
----
+MzansiIQ (MIQ) is a South African financial intelligence platform built to democratise institutional-grade due diligence. Traditionally, a full investment research engagement from a top consulting or advisory firm costs upwards of R4–5 million and takes 8–12 weeks to deliver. MzansiIQ changes that.
 
-## Table of Contents
+By combining AI-assisted analysis, automated data aggregation from 200+ sources, and purpose-built financial modelling tools, MzansiIQ delivers board-ready due diligence reports in under 4 hours - at a fraction of the cost. The platform is built for private equity firms, venture capital funds, investment banks, family offices, and corporate M&A teams operating in South Africa and across the continent.
 
-- [Overview](#overview)
-- [Project Structure](#project-structure)
-- [Authentication](#authentication)
-- [Pages](#pages)
-- [Getting Started](#getting-started)
-- [How Auth Works (Technical)](#how-auth-works-technical)
+### What MzansiIQ offers
 
----
+- **AI-Powered Reports** - Full due diligence reports covering financials, market position, competitive landscape, risk assessment, and investment thesis - generated automatically for any listed or private company.
+- **Interactive Dashboard** - Real-time portfolio monitoring, market data, and deal-flow tracking in a single view.
+- **Investment Scenario Modelling** - Built-in calculator to model entry price, hold period, CAGR scenarios, and exit multiples.
+- **AI Analyst Chat** - Ask follow-up questions on any report or company. Available 24/7.
+- **Multi-user Access** - Role-based access for deal teams, with SOC 2 Type II certified infrastructure.
 
-## Overview
+### Pricing tiers
 
-MzansiIQ is a web-based financial intelligence platform that provides:
-
-- AI-powered company due diligence reports
-- Interactive financial dashboards
-- Market and competitor analysis
-- Investment scenario modelling
+| Plan | Price | Best for |
+|------|-------|----------|
+| Starter | R22,500 / month | Family offices, angel syndicates |
+| Professional | R67,500 / month | PE and VC deal teams |
+| Enterprise | Custom | Investment banks, large M&A teams |
 
 ---
 
-## Project Structure
+## Repository Overview
+
+This repository contains the full front-end codebase for the MzansiIQ web platform. It is a static HTML/CSS/JavaScript project - no framework or build tool is required to run it.
+
+### Tech stack
+
+- **HTML5 / CSS3** - All pages are plain HTML with scoped CSS (no preprocessor)
+- **Vanilla JavaScript** - No frameworks; all interactivity is plain JS
+- **Chart.js** - Used for financial charts on the dashboard and report pages
+- **Google Fonts** - Playfair Display, DM Sans, DM Mono, Syne, JetBrains Mono
+- **localStorage** - Used for client-side session management (demo auth)
+
+### Project structure
 
 ```
 DueDiligence/
-├── index.html              # Public landing page
+├── index.html                  # Public landing / marketing page
+├── README.md                   # This file
 ├── js/
-│   ├── auth.js             # Shared authentication module
-│   ├── main.js             # Shared JS utilities (charts, chat)
-│   └── theme.js            # Dark/light theme toggle
+│   ├── auth.js                 # Shared authentication module (MiqAuth)
+│   ├── main.js                 # Shared utilities - charts, chat widget, calculator
+│   └── theme.js                # Dark / light theme toggle
 ├── login/
-│   ├── login.html          # Sign In / Create Account page
+│   ├── login.html              # Sign In + Create Account page
 │   ├── css/styles.css
 │   └── js/main.js
 ├── dashboard/
-│   ├── dashboard.html      # 🔒 Protected — requires sign-in
+│   ├── dashboard.html          # 🔒 Protected - requires sign-in
 │   ├── css/styles.css
 │   └── js/main.js
 ├── report/
-│   ├── report.html         # 🔒 Protected — requires sign-in
+│   ├── report.html             # 🔒 Protected - requires sign-in
 │   ├── css/styles.css
 │   └── js/main.js
 ├── pricing/
-│   ├── pricing.html        # Public pricing page
+│   ├── pricing.html            # Public pricing page
 │   ├── css/styles.css
 │   └── js/main.js
 └── assets/
 ```
 
----
+### Pages at a glance
 
-## Authentication
-
-### How it works
-
-Authentication is handled client-side using `localStorage` via the shared `js/auth.js` module. This is a **demo/prototype** implementation — no backend or real credentials are validated.
-
-| Action | Behaviour |
-|--------|-----------|
-| **Sign In** | Saves email + timestamp to `localStorage` under key `miq_session` |
-| **Create Account** | Same as Sign In — sets session and redirects to dashboard |
-| **Sign Out** | Clears `localStorage` entry and redirects to home page |
-| **Already signed in visits login page** | Auto-redirected to dashboard |
-| **Guest visits protected page** | Auto-redirected to login page |
-
-### What guests can see
-
-| Page | Guests | Signed-in Users |
-|------|--------|-----------------|
-| Home (`index.html`) | ✅ Full access | ✅ Full access |
-| Pricing | ✅ Full access | ✅ Full access |
-| Sign In / Create Account | ✅ (redirected to dashboard if already signed in) | 🔄 Redirected to dashboard |
-| **Dashboard** | 🔒 Redirected to login | ✅ Full access |
-| **Reports** | 🔒 Redirected to login | ✅ Full access |
-
-### Navigation behaviour
-
-- **Guest nav**: Home · Pricing · Dark Mode · **Sign In** button
-- **Signed-in nav**: Home · **Dashboard** · **Reports** · Pricing · Dark Mode · **Sign Out** button
-
----
-
-## Pages
-
-### `index.html` — Landing Page (Public)
-The marketing homepage. Features hero section, product overview, how-it-works steps, and a live chat widget.
-
-### `login/login.html` — Authentication (Public)
-Two-tab form: **Sign In** and **Create Account**. On submission, saves session to `localStorage` and redirects to the dashboard.
-
-### `dashboard/dashboard.html` — Dashboard 🔒
-Interactive analytics dashboard with live charts, market ticker, portfolio overview, and AI chat analyst. Requires authentication.
-
-### `report/report.html` — Due Diligence Report 🔒
-Full institutional-grade report for Naspers Ltd, including financials, market analysis, risk assessment, and investment scenario modelling. Requires authentication.
-
-### `pricing/pricing.html` — Pricing (Public)
-Subscription tier breakdown (Starter, Professional, Enterprise).
+| Page | Access | Description |
+|------|--------|-------------|
+| `index.html` | Public | Marketing homepage - hero, products, how it works, trust section |
+| `login/login.html` | Public | Sign In and Create Account forms |
+| `pricing/pricing.html` | Public | Subscription plan comparison |
+| `dashboard/dashboard.html` | Signed-in only | Analytics dashboard with charts, ticker, and AI chat |
+| `report/report.html` | Signed-in only | Full due diligence report for Naspers Ltd |
 
 ---
 
 ## Getting Started
 
-This is a static HTML/CSS/JS project — no build step required.
+### Prerequisites
 
-1. **Open locally**: Double-click `index.html`, or serve with any static server:
-   ```bash
-   # Python
-   python -m http.server 8080
+No installation required. All you need is a modern web browser (Chrome, Firefox, Edge, Safari).
 
-   # Node.js (npx)
-   npx serve .
-   ```
+### Running locally
 
-2. **Sign in**: Click **Sign In** on the nav → enter any email → click **Sign In →**
+**Option 1 - Open directly**
 
-3. **Access the dashboard and reports**: After signing in, Dashboard and Reports links appear in the nav.
+Double-click `index.html` to open it in your browser. Navigation between pages will work as expected.
 
-4. **Sign out**: Click **Sign Out** in the nav to end the session.
+**Option 2 - Local development server (recommended)**
+
+Running through a local server avoids any browser restrictions on local file paths.
+
+```bash
+# Python (built-in, no install needed)
+python -m http.server 8080
+# Then open: http://localhost:8080
+
+# Node.js
+npx serve .
+# Then open the URL shown in the terminal
+```
+
+**Option 3 - VS Code Live Server**
+
+Install the [Live Server extension](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer), right-click `index.html`, and select **Open with Live Server**.
+
+### Cloning the repository
+
+```bash
+git clone https://github.com/Vuyo17/DueDiligence.git
+cd DueDiligence
+```
+
+Then open `index.html` in your browser or start a local server as described above.
 
 ---
 
-## How Auth Works (Technical)
+## Authentication
 
-The `js/auth.js` file exports a global `MiqAuth` object with the following API:
+MzansiIQ uses a client-side session system powered by `localStorage` through the shared `js/auth.js` module. This is a **prototype/demo** implementation - no real credentials are validated and no backend is required.
+
+### Signing in
+
+1. Click **Sign In** in the navigation bar on any page.
+2. Enter any email address in the form (the prefilled demo email works too).
+3. Click **Sign In →** - you will be redirected to the Dashboard.
+
+### What changes after sign-in
+
+- The **Sign In** button in the nav becomes **Sign Out**
+- **Dashboard** and **Reports** links appear in the nav
+- Attempting to visit protected pages while signed out redirects to the login page automatically
+
+### Access control summary
+
+| Page | Guest | Signed-in |
+|------|-------|-----------|
+| Home | ✅ | ✅ |
+| Pricing | ✅ | ✅ |
+| Login | ✅ | Redirected to Dashboard |
+| Dashboard | Redirected to Login | ✅ |
+| Reports | Redirected to Login | ✅ |
+
+### Signing out
+
+Click **Sign Out** in the navigation bar. Your session is cleared and you are returned to the homepage.
+
+---
+
+## Technical Notes
+
+### Auth module (`js/auth.js`)
+
+The `MiqAuth` object is available globally on every page that loads `auth.js`:
 
 ```js
-MiqAuth.login(email)      // Saves session to localStorage
-MiqAuth.logout()          // Clears session from localStorage
-MiqAuth.isLoggedIn()      // Returns true if session exists
+MiqAuth.login(email)      // Save session to localStorage
+MiqAuth.logout()          // Clear session and redirect home
+MiqAuth.isLoggedIn()      // Returns true/false
 MiqAuth.getUser()         // Returns { email, ts } or null
 
-// Called on every page load — wires up nav and guards protected pages
 MiqAuth.initNav({
-  requireAuth: true,                   // Redirect guests (omit for public pages)
-  loginPath: '../login/login.html',    // Path to login page
-  homePath: '../index.html'            // Where to redirect after sign out
+  requireAuth: true,                 // Set on protected pages only
+  loginPath: '../login/login.html',
+  homePath: '../index.html'
 })
 ```
 
-### Nav element conventions
+### HTML conventions for auth-aware nav
 
-| HTML attribute / ID | Purpose |
-|--------------------|---------|
-| `data-auth` | Element is hidden from guests; shown after sign-in |
-| `id="nav-auth-btn"` | The Sign In / Sign Out button in the nav |
+| Attribute / ID | Purpose |
+|----------------|---------|
+| `data-auth` on a nav link | Hidden from guests; shown once signed in |
+| `id="nav-auth-btn"` on the CTA button | Switches between "Sign In" and "Sign Out" labels |
 
-> **Note**: For a production deployment, replace the `localStorage` session with a real backend authentication system (e.g. JWT tokens, OAuth, session cookies with CSRF protection).
+> For a production deployment this `localStorage` session should be replaced with a proper backend - JWT tokens, OAuth 2.0, or server-side sessions with CSRF protection.
+
